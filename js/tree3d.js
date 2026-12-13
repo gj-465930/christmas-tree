@@ -529,7 +529,7 @@ export class ChristmasTreeScene {
           ? 0.44
           : 0.16 + (idx / Math.max(totalVisible - 1, 1)) * 0.62;
       const y = t * TREE_HEIGHT - TREE_HEIGHT / 2;
-      const coneRadius = (1 - t) * TREE_RADIUS * 0.92;
+      const coneRadius = (1 - t) * TREE_RADIUS * 0.84;
       const angle = idx * goldenAngle + 0.35;
       const card = this._createLuxuryPhotoFrame(photo, {
         x: Math.sin(angle) * coneRadius,
