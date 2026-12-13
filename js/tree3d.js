@@ -521,15 +521,20 @@ export class ChristmasTreeScene {
 
     const totalVisible = visiblePhotos.length;
 
-    // 1. 可见照片：立体鎏金相框优雅环绕在圣诞树外圈（参考原版 YP 环形悬浮相册）
+    // 1. 可见照片：沿圣诞树锥面黄金角螺旋紧贴树枝挂放，不再悬空太远
+    const goldenAngle = 2.399963229728653;
     visiblePhotos.forEach((photo, idx) => {
-      const angle = (idx / Math.max(totalVisible, 1)) * Math.PI * 2;
-      const ringRadius = totalVisible <= 6 ? 6.8 : 7.6;
-      const y = -2.8 + ((idx * 1.618) % 1) * 6.4;
+      const t =
+        totalVisible === 1
+          ? 0.42
+          : 0.16 + (idx / Math.max(totalVisible - 1, 1)) * 0.62;
+      const y = t * TREE_HEIGHT - TREE_HEIGHT / 2;
+      const coneRadius = (1 - t) * TREE_RADIUS + 0.42;
+      const angle = idx * goldenAngle + 0.35;
       const card = this._createLuxuryPhotoFrame(photo, {
-        x: Math.sin(angle) * ringRadius,
+        x: Math.sin(angle) * coneRadius,
         y,
-        z: Math.cos(angle) * ringRadius,
+        z: Math.cos(angle) * coneRadius,
         angle,
       }, idx);
       this.ornamentGroup.add(card);
@@ -570,10 +575,10 @@ export class ChristmasTreeScene {
       roughness: 0.18,
     });
 
-    const w = 1.68;
-    const h = 1.68;
-    const bar = 0.1;
-    const depth = 0.08;
+    const w = 1.42;
+    const h = 1.42;
+    const bar = 0.085;
+    const depth = 0.075;
 
     const topBar = new THREE.Mesh(new THREE.BoxGeometry(w + bar, bar, depth), goldMat);
     topBar.position.set(0, h / 2, 0);
