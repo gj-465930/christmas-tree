@@ -2,7 +2,7 @@
 // 🎄 应用主逻辑：极简两人共享照片圣诞树
 // ============================================================
 
-import { ChristmasTreeScene } from "./tree3d.js?v=3";
+import { ChristmasTreeScene } from "./tree3d.js?v=4";
 import { SharedTreeStorage } from "./storage.js";
 import { ChristmasMusicBox } from "./music.js";
 
