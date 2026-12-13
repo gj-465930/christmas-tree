@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>璀璨圣诞树 · Merry Christmas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Noto+Serif+SC:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- 3D 圣诞树画布 -->
+    <div id="scene-container"></div>
+
+    <!-- 隐藏的多图上传输入框（支持一次选多张） -->
+    <input id="quick-file-input" type="file" accept="image/*" multiple style="display: none" />
+
+    <!-- 顶部栏 -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="eyebrow">✨ CHRISTMAS EVE IS COMING</div>
+        <h1 id="tree-title" class="brand-title">Merry Christmas</h1>
+        <p id="tree-subtitle" class="brand-subtitle">璀璨圣诞树 · 属于我们的冬日回忆</p>
+        <div class="countdown-row">
+          <span class="cd-icon">⏱️</span>
+          <span class="cd-chip"><b id="cd-days">0</b> 天</span>
+          <span class="cd-chip"><b id="cd-hours">00</b> 时</span>
+          <span class="cd-chip"><b id="cd-mins">00</b> 分</span>
+          <span class="cd-chip"><b id="cd-secs">00</b> 秒</span>
+        </div>
+        <div class="status-pills">
+          <button id="btn-gallery" class="pill-btn" title="打开回忆相册管理照片">
+            🖼️ 回忆相册 · <span id="photo-count">0</span> 张
+          </button>
+          <span id="env-pill" class="pill" style="display: none"></span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-morph" class="icon-btn" title="切换聚集圣诞树 / 绽放星河">
+          <span class="btn-icon">🌌</span>
+          <span class="btn-label hide-sm">星河</span>
+        </button>
+        <button id="btn-music" class="icon-btn" title="播放/暂停圣诞音乐">
+          <span class="btn-icon">🔇</span>
+          <span class="btn-label hide-sm">音乐</span>
+        </button>
+        <button id="btn-rotate" class="icon-btn active" title="开启/暂停自动旋转">
+          <span class="btn-icon">🔄</span>
+          <span class="btn-label hide-sm">旋转</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 底部主操作区 -->
+    <footer class="bottom-bar">
+      <div class="hint-text">滑动旋转 · 双指缩放 · 点击树上任意照片查看大图</div>
+      <div class="bottom-buttons">
+        <button id="btn-upload" class="primary-btn">📷 上传照片到圣诞树</button>
+      </div>
+    </footer>
+
+    <!-- 照片大图 Lightbox -->
+    <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+      <div class="modal-card lightbox-card">
+        <div class="modal-header">
+          <div class="modal-title">✨ 我们的回忆</div>
+          <button id="btn-close-lightbox" class="close-btn" aria-label="关闭">×</button>
+        </div>
+
+        <div class="lightbox-img-wrap">
+          <img id="lightbox-img" class="lightbox-img" alt="圣诞照片大图" />
+        </div>
+
+        <div class="lightbox-meta">
+          <span id="lightbox-time" class="lightbox-time" style="margin-left: 0"></span>
+        </div>
+
+        <div class="lightbox-actions">
+          <button id="btn-download-photo" class="secondary-btn">⬇️ 保存原图</button>
+          <button id="btn-delete-photo" class="danger-btn">🗑️ 删除</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 回忆相册侧边抽屉 -->
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+    <aside id="gallery-drawer" class="gallery-drawer" aria-label="回忆相册">
+      <div class="drawer-header">
+        <div>
+          <div class="modal-title">🖼️ 回忆相册</div>
+          <div id="gallery-count" style="font-size: 12px; color: var(--text-muted); margin-top: 2px">共 0 张</div>
+        </div>
+        <button id="btn-close-drawer" class="close-btn" aria-label="关闭">×</button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </div>
+
+      <div class="drawer-footer">
+        <button id="btn-drawer-upload" class="primary-btn" style="padding: 9px 16px; font-size: 13px; flex: 1">
+          ➕ 添加照片
+        </button>
+        <button id="btn-refresh-gallery" class="secondary-btn" style="padding: 9px 14px; font-size: 13px">
+          🔄 同步
+        </button>
+      </div>
+    </aside>
+
+    <!-- 轻提示 Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- 本地引入 Supabase SDK（微信内稳定加载） -->
+    <script src="./vendor/supabase.min.js"></script>
+    <script src="./config.js"></script>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
