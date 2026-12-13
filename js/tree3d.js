@@ -521,15 +521,15 @@ export class ChristmasTreeScene {
 
     const totalVisible = visiblePhotos.length;
 
-    // 1. 可见照片：沿圣诞树锥面黄金角螺旋紧贴树枝挂放，不再悬空太远
+    // 1. 可见照片：直接嵌挂在圣诞树枝表层（紧贴彩球与灯带），营造真正挂在树上的感觉
     const goldenAngle = 2.399963229728653;
     visiblePhotos.forEach((photo, idx) => {
       const t =
         totalVisible === 1
-          ? 0.42
+          ? 0.44
           : 0.16 + (idx / Math.max(totalVisible - 1, 1)) * 0.62;
       const y = t * TREE_HEIGHT - TREE_HEIGHT / 2;
-      const coneRadius = (1 - t) * TREE_RADIUS + 0.42;
+      const coneRadius = (1 - t) * TREE_RADIUS * 0.92;
       const angle = idx * goldenAngle + 0.35;
       const card = this._createLuxuryPhotoFrame(photo, {
         x: Math.sin(angle) * coneRadius,
@@ -564,9 +564,11 @@ export class ChristmasTreeScene {
     const group = new THREE.Group();
     group.position.set(pos.x, pos.y, pos.z);
     group.lookAt(pos.x * 2, pos.y, pos.z * 2);
+    // 顺着树身斜度微微后仰，像真正斜靠挂在圣诞树枝上
+    group.rotateX(-0.22);
     group.userData = { baseY: pos.y, phase: idx * 0.9, photo };
 
-    // 立体金属金框（4 条 3D 金色边框，反射环境光）
+    // 立体金属金框（4 条 3D 金色边框 + 顶部挂绳小金环）
     const goldMat = new THREE.MeshStandardMaterial({
       color: 0xffd700,
       emissive: 0x5c3d08,
@@ -575,10 +577,10 @@ export class ChristmasTreeScene {
       roughness: 0.18,
     });
 
-    const w = 1.42;
-    const h = 1.42;
-    const bar = 0.085;
-    const depth = 0.075;
+    const w = 1.25;
+    const h = 1.25;
+    const bar = 0.08;
+    const depth = 0.07;
 
     const topBar = new THREE.Mesh(new THREE.BoxGeometry(w + bar, bar, depth), goldMat);
     topBar.position.set(0, h / 2, 0);
@@ -588,6 +590,11 @@ export class ChristmasTreeScene {
     leftBar.position.set(-w / 2, 0, 0);
     const rightBar = new THREE.Mesh(new THREE.BoxGeometry(bar, h, depth), goldMat);
     rightBar.position.set(w / 2, 0, 0);
+
+    // 顶部小金绳挂钩
+    const hanger = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.28, 8), goldMat);
+    hanger.position.set(0, h / 2 + 0.16, 0);
+    group.add(hanger);
 
     [topBar, botBar, leftBar, rightBar].forEach((b) => {
       b.userData = { type: "photo", photo };
